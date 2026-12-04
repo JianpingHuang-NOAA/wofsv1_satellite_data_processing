@@ -1,0 +1,26 @@
+name: wofs-satellite
+# Minimal environment for the WoFS v1 satellite workflow on Ursa:
+#   download_level2.py, download_radiance.py   (GOES ABI from AWS S3)
+#   goesabi_larccwp_obs_rlt.py                 (CWP converter)
+#   goesabi_tb_obs_{clrsky,allsky}_rlt.py      (ABI TB converters)
+# Pins follow the previous environment.yml.ursa, which was validated on Ursa.
+# plot.py (observed-imagery PNGs) is not run by the workflow and is not
+# supported here: it needs the wofs (frdd-wofs-post) package and monte-python.
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip=23.3.2
+  - setuptools=70.*   # kept from the original env (pinned in commit e2c2b16)
+  # NetCDF I/O:
+  - libnetcdf=4.9.1
+  - netcdf4=1.6.2
+  # Numerics and regridding (scipy: news_e_post_cbook.py; pyproj: CWP converter)
+  - numpy=1.22.4
+  - pyproj=3.5.0
+  - pyresample=1.26.1
+  # Anonymous AWS S3 access for the GOES downloads
+  - s3fs=2022.10.0
+  - fsspec=2022.10.0
+  - pip:
+    - pygeodesy==24.9.29
