@@ -16,7 +16,6 @@ from netCDF4 import Dataset
 import numpy as np
 from pyproj import Proj
 import pyresample
-from news_e_post_cbook import *
 from datetime import *
 from math import pi, cos, sqrt
 from optparse import OptionParser
